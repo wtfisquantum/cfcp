@@ -2,7 +2,7 @@
 #include <chrono>
 #include <cstdint>
 
-namespace ob{
+namespace ob {
 
     enum class Side:std::uint8_t {
         Buy, Sell
@@ -13,9 +13,22 @@ namespace ob{
         Side side;
         std::uint64_t price;
         std::uint64_t quantity;
-        std::int64_t timestamp;
+        std::int64_t timestamp; // this is auto filled by the getCurrentTimestamp function :)
+    };
+
+    struct OrderLocation {
+        Side side;
+        std::uint64_t price;
+    };
+
+    inline std::int64_t getCurrentTimestamp() {
+        return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
     }
 
-    
 
+    inline Order createOrder(std::uint64_t id, Side side, std::uint64_t price, std::uint64_t quantity) {
+        return Order {
+            id, side, price, quantity, getCurrentTimestamp()
+        }
+    }
 }
