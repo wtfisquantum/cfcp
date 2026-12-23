@@ -1,35 +1,57 @@
 #pragma once
-#include <chrono>
-#include <cstdint>
+#include <bits/stdc++.h>
+using namespace std;
 
-namespace ob {
-
-    enum class Side:std::uint8_t {
-        Buy, Sell
+namespace lob {
+    enum class Side {
+        buy, sell
     };
-    
-    struct Order {
-        std::uint64_t id;
-        Side side;
-        std::uint64_t price;
-        std::uint64_t quantity;
-        std::int64_t timestamp; // this is auto filled by the getCurrentTimestamp function :)
+
+    enum class OrderStatus {
+        new_order, 
+        partially_filled,
+        filled,
+        cancelled
     };
 
     struct OrderLocation {
         Side side;
-        std::uint64_t price;
+        uint64_t price;
     };
 
-    inline std::int64_t getCurrentTimestamp() {
-        return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+    struct Order {
+        uint64_t id;
+        Side side;
+        uint64_t quantity;
+        uint64_t price;
+        uint64_t timestamp;
+        OrderStatus status;
     };
 
+    struct Trade {
+        uint64_t buy_order_id;
+        uint64_t sell_order_id;
+        uint64_t price;
+        uint64_t quantity;
+        uint64_t timestamp;
+    };
 
-    inline Order createOrder(std::uint64_t id, Side side, std::uint64_t price, std::uint64_t quantity) {
-        return Order {
-            id, side, price, quantity, getCurrentTimestamp()
-        };
+    inline uint64_t now_ns() {
+        return statiic_cast<uint64_t>(
+            chrono::duration<chrono::nanoseconds>(
+                chrono::system_clock::now().time_since_epoch()
+            ).count());
     }
-} // this is all what i need for now.. i will add more functions and methods if needed..
-// Learning: how to write the timestamps in cpp.. little confusing also but okaay :)
+
+
+    inline doublt toFloat(uint64_t price){
+        return static_cast<double>(price) / 100.0;
+    }
+
+    inline doublt toTick(uint64_t price){
+        return static_cast<double>(price * 100.0);
+    }
+
+
+    
+}
