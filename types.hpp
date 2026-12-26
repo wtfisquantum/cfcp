@@ -37,9 +37,10 @@ namespace lob {
     };
 
     inline uint64_t now_ns() {
-        return statiic_cast<uint64_t>(
+        return static_cast<uint64_t>(
             chrono::duration<chrono::nanoseconds>(
-                chrono::system_clock::now().time_since_epoch()
+                chrono::system_clock::now()
+                .time_since_epoch()
             ).count());
     }
 
@@ -53,5 +54,5 @@ namespace lob {
     }
 
 
-    
+
 }
