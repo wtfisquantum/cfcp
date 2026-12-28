@@ -1,5 +1,6 @@
 #pragma once
 #include <bits/stdc++.h>
+#include "types.hpp"
 using namespace std;
 
 struct PriceLevel {
