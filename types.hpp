@@ -53,6 +53,4 @@ namespace lob {
         return static_cast<double>(price * 100.0);
     }
 
-
-
 }
